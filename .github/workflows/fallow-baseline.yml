@@ -1,0 +1,32 @@
+name: Fallow baseline itcp-training
+on:
+  push:
+    branches: ['audit/fallow-itcp-training-20261208']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install resolver dependencies
+        run: |
+          (cd . && npm ci --ignore-scripts --no-audit --no-fund)
+      - name: Fallow full baseline
+        run: |
+          status=0
+          npx --yes fallow@3.54.0 --version
+          for scope in client server; do
+            for check in dead-code dupes health architecture; do
+              echo "::group::Fallow $check in $scope"
+              npx --yes fallow@3.54.0 "$check" --root "$scope" --format compact || status=1
+              echo "::endgroup::"
+            done
+          done
+          exit "$status"
