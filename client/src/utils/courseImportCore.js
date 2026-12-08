@@ -1,11 +1,4 @@
-export class CourseImportError extends Error {
-  constructor(message, { code = 'COURSE_IMPORT_FAILED', cause, details } = {}) {
-    super(message, { cause });
-    this.name = 'CourseImportError';
-    this.code = code;
-    this.details = details;
-  }
-}
+export { CourseImportError } from './courseImportError';
 
 export function isPlainObject(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
