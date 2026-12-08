@@ -1,4 +1,4 @@
-import { CourseImportError } from './courseImportCore';
+import { CourseImportError } from './courseImportError';
 import { repairJsonCandidate } from './courseImportJsonRepair';
 
 function extractBalancedJson(text) {
