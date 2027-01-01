@@ -47,7 +47,7 @@ function ProfileFields({ user, users }) {
         hint="Set a rate before approving shifts." />
       <label className="check-control">
         <input type="checkbox" name="assistantAllowed" disabled={!enabled} defaultChecked={user.assistantAllowed} />
-        Allow assistant pairing so a paired browser can submit this employee’s shifts for review.
+        Allow assistant pairing for draft changes or, without a schedule, completed shift submissions.
       </label>
     </>
   );

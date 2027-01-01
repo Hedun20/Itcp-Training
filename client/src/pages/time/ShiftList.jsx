@@ -9,7 +9,7 @@ const statuses = {
   returned: { label: 'Returned', tone: 'danger' },
   open: { label: 'In progress', tone: 'accent' },
 };
-const sources = { manual: 'Manual entry', assistant: 'Assistant entry', clock: 'Time clock' };
+const sources = { schedule: 'Work schedule', manual: 'Manual entry', assistant: 'Assistant entry', clock: 'Time clock' };
 
 function ShiftRow({ shift, team, editable, onAction }) {
   const { status, name, project, paidMinutes, breakMinutes, rateCents, amountCents } = shift;
@@ -18,7 +18,7 @@ function ShiftRow({ shift, team, editable, onAction }) {
       <div className="time-detail">
         <strong>{team && `${name} · `}{project}</strong>
         <span>{shiftTime(shift)}</span>
-        <small>{sources[shift.source]}{shift.reviewerName && ` · Reviewed by ${shift.reviewerName}`}</small>
+        <small>{sources[shift.source]}{shift.confirmedMonth && ` · Month confirmed by employee (${shift.confirmedMonth})`}{shift.reviewerName && ` · Reviewed by ${shift.reviewerName}`}</small>
       </div>
       {status !== 'open' && (
         <div className="time-detail">

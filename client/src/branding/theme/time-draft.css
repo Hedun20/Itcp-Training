@@ -1,0 +1,38 @@
+.draft-panel h2, .draft-date > span { display: flex; align-items: center; gap: 8px; }
+.draft-panel h2 svg, .draft-date svg, .draft-date--conflict strong { color: var(--hot-soft); }
+.draft-calendar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.draft-weekday { text-align: center; color: var(--muted); font-weight: 720; font-size: .79rem; }
+.draft-date {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-height: 68px;
+  padding: 11px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  background: var(--panel-soft);
+  text-align: left;
+  cursor: pointer;
+}
+.draft-short { display: none; }
+.draft-date:disabled { cursor: default; }
+.draft-date > span { justify-content: space-between; font-size: .83rem; font-weight: 660; }
+.draft-date > strong { font-size: .96rem; }
+.draft-date > small { font-size: .77rem; color: var(--muted); }
+.draft-date--planned { color: var(--text); background: color-mix(in srgb, var(--violet) 8%, var(--panel)); }
+.draft-date--changed, .draft-date--conflict { border-color: color-mix(in srgb, var(--hot) 46%, var(--border)); }
+.draft-date:hover:not(:disabled) { background: var(--panel-hover); border-color: var(--hot); }
+.draft-confirmed summary { cursor: pointer; font-weight: 700; }
+.draft-confirmed summary + ul { margin-top: 12px; }
+.draft-review { margin: 0; padding: 0; list-style: none; font-size: .9rem; }
+.draft-review li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.draft-form .check-control { color: var(--text-soft); font-size: .9rem; }
+@container time-page (max-width: 720px) {
+  .draft-calendar { gap: 5px; }
+  .draft-date { padding: 7px 4px; min-height: 56px; text-align: center; border-radius: 10px; }
+  .draft-date > span { justify-content: center; gap: 3px; }
+  .draft-date > strong { font-size: .76rem; }
+  .draft-date > small, .draft-full { display: none; }
+  .draft-short { display: inline; }
+}

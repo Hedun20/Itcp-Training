@@ -8,6 +8,7 @@ import { validate } from '../middleware/validate';
 import { revokeTimeAssistant, TimeAccount, TimePairing } from '../models/TimeAccount';
 import { User } from '../models/User';
 import { recordAudit } from '../services/auditService';
+import { changeDraft } from '../services/timeSchedule';
 import { employee, projects, saveAccount, submitEntry } from '../services/timeService';
 import { AppError } from '../utils/AppError';
 import { asyncHandler } from '../utils/asyncHandler';
@@ -53,6 +54,7 @@ router.get('/browser', asyncHandler(async (request, response) => {
   const pair = await paired(request);
   response.json({ data: pair ? {
     paired: true, name: pair.owner.name, projects: await projects(), expiresAt: pair.account.assistantExpires,
+    schedule: pair.account.schedule,
   } : { paired: false } });
 }));
 
@@ -74,7 +76,17 @@ router.post('/browser/request', limited(20), validate({ body: z.object({}).stric
 router.post('/browser/entries', limited(120), asyncHandler(async (request, response) => {
   const pair = await paired(request);
   if (!pair) throw new AppError(403, 'PAIR_REQUIRED', 'This browser needs to be paired again.');
+  if (pair.account.schedule) {
+    throw new AppError(403, 'DRAFT_ONLY', 'This employee uses a monthly schedule. Only draft corrections are allowed.');
+  }
   response.status(201).json({ data: await submitEntry(request, pair.account, 'assistant') });
+}));
+
+router.put('/browser/days/:date', limited(120), asyncHandler(async (request, response) => {
+  const pair = await paired(request);
+  if (!pair) throw new AppError(403, 'PAIR_REQUIRED', 'This browser needs to be paired again.');
+  if (!pair.account.schedule?.active) throw new AppError(403, 'NO_SCHEDULE', 'There is no active schedule.');
+  response.json({ data: await changeDraft(request, pair.account, 'assistant') });
 }));
 
 router.use(authenticate);

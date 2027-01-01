@@ -20,6 +20,9 @@ export const AUDIT_ACTIONS = [
   'time.exported',
   'time.assistant_paired',
   'time.assistant_revoked',
+  'time.schedule_changed',
+  'time.draft_changed',
+  'time.month_confirmed',
 ] as const;
 
 export interface IAuditLog {

@@ -75,7 +75,7 @@ export function addClockShift(account: TimeDocument, project: string) {
 }
 
 export function completeShift(
-  account: TimeDocument, project: string, startAt: Date, endAt: Date, source: Shift['source'], previous?: Shift,
+  account: TimeDocument, project: string, startAt: Date, endAt: Date, source: Shift['source'], previous?: Shift, confirmedMonth?: string,
 ) {
   const minutes = (endAt.getTime() - startAt.getTime()) / 60_000;
   if (minutes < 1 || minutes > 1440 || endAt > minuteNow()) {
@@ -88,6 +88,7 @@ export function completeShift(
   const updated: Shift = {
     _id: previous?._id ?? new Types.ObjectId(), revision: previous ? previous.revision + 1 : 0,
     project, startAt, endAt, source, status: 'pending', breakMinutes, paidMinutes: minutes - breakMinutes,
+    confirmedMonth,
   };
   if (previous) account.shifts[account.shifts.indexOf(previous)] = updated;
   else account.shifts.push(updated);
@@ -103,6 +104,7 @@ export async function submitEntry(request: Request, account: TimeDocument, sourc
   if (previous?.project !== project) await assertProject(project);
   const previousValues = previous && {
     project: previous.project, startAt: previous.startAt, endAt: previous.endAt, source: previous.source, reason: previous.reason,
+    confirmedMonth: previous.confirmedMonth,
   };
   const shift = completeShift(account, project, localTime(start), localTime(end), source, previous);
   await saveAccount(account);
@@ -142,7 +144,7 @@ export function shiftDto(shift: Shift, userId: string, name: string, canManage: 
   return {
     id: shift._id, userId, name, revision: shift.revision, project: shift.project, source: shift.source,
     startAt: shift.startAt, endAt: shift.endAt, breakMinutes: shift.breakMinutes, paidMinutes: shift.paidMinutes,
-    status: shift.status, reason: shift.reason ?? '', reviewerName: shift.reviewerName ?? '',
+    status: shift.status, confirmedMonth: shift.confirmedMonth, reason: shift.reason ?? '', reviewerName: shift.reviewerName ?? '',
     ...(canManage && shift.status === 'approved' ? { rateCents: shift.rateCents, amountCents: shift.amountCents } : {}),
   };
 }

@@ -32,3 +32,9 @@ export function duration(minutes) {
 export function euros(cents) {
   return currency.format(cents / 100);
 }
+
+// Schedules always start before 15:00, so the end stays on the same weekday.
+export function scheduledEnd(start) {
+  if (!start || start >= '15:00') return '';
+  return String(Number(start.slice(0, 2)) + 9).padStart(2, '0') + start.slice(2);
+}

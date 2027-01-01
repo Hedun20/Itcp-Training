@@ -11,7 +11,7 @@ export interface PayrollRow {
   paidMinutes: number;
   rateCents: number;
   amountCents: number;
-  source: 'clock' | 'manual' | 'assistant';
+  source: 'clock' | 'manual' | 'assistant' | 'schedule';
   approvedBy: string;
   approvedAt: string;
 }

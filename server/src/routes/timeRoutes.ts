@@ -10,6 +10,7 @@ import {
   addClockShift, assertProject, completeShift, employee, minuteNow, monthQuery, monthlyAccounts, objectId,
   projectName, projects, saveAccount, shiftDto, submitEntry, timeAccess,
 } from '../services/timeService';
+import { changeDraft, confirmSchedule, monthDraft, personalMonth, setSchedule } from '../services/timeSchedule';
 import { buildTimeWorkbook } from '../services/timeWorkbook';
 import { AppError } from '../utils/AppError';
 import { asyncHandler } from '../utils/asyncHandler';
@@ -30,19 +31,34 @@ router.get('/', validate({ query: monthQuery }), asyncHandler(async (request, re
   const { month } = monthQuery.parse(request.query);
   const userId = request.auth!.userId;
   const self = request.user!._id;
-  const profile = await TimeAccount.findById(self).select({ enabled: 1, timeRole: 1, assistantAllowed: 1, shifts: { $elemMatch: { status: 'open' } } }).lean();
+  const profile = await personalMonth(self, month);
   const access = timeAccess(request, profile);
   const scope = access.canManage ? {} : access.canReview ? { $or: [{ _id: self }, { supervisorId: self }] } : { _id: self };
   const rows = await monthlyAccounts(month, scope);
   const own = rows.filter(row => row.userId === userId);
   const team = rows.filter(row => row.userId !== userId);
-  const open = profile?.shifts?.[0];
+  const open = profile?.shifts.find(s => s.status === 'open');
+  const available = access.enabled || access.isAdmin ? await projects() : [];
   response.json({ data: {
-    ...access, projects: access.enabled || access.isAdmin ? await projects() : [],
+    ...access, projects: available,
+    schedule: profile?.enabled ? profile.schedule ?? null : null,
+    draft: profile?.enabled ? monthDraft(profile, month, available) : null,
     openShift: open ? shiftDto(open, userId, request.user!.name, false) : null,
     shifts: own.map(row => shiftDto(row.shift, userId, row.name, access.canManage)),
     team: team.map(row => shiftDto(row.shift, row.userId, row.name, access.canManage)),
   } });
+}));
+
+router.put('/schedule', asyncHandler(async (request, response) => {
+  response.json({ data: await setSchedule(request) });
+}));
+
+router.put('/schedule/days/:date', asyncHandler(async (request, response) => {
+  response.json({ data: await changeDraft(request, await employee(request), 'manual') });
+}));
+
+router.post('/schedule/confirm', asyncHandler(async (request, response) => {
+  response.json({ data: await confirmSchedule(request) });
 }));
 
 router.post('/check-in', validate({ body: z.object({ project: projectName }).strict() }),
@@ -82,7 +98,7 @@ const review = z.object({
 
 router.post('/entries/:id/review', validate({ params, body: review }), asyncHandler(async (request, response) => {
   const self = request.user!._id;
-  const access = timeAccess(request, await TimeAccount.findById(self).select('-shifts').lean());
+  const access = timeAccess(request, await TimeAccount.findById(self).select('enabled timeRole').lean());
   if (!access.canReview) throw new AppError(403, 'FORBIDDEN', 'Review access is required.');
   const account = await TimeAccount.findOne({
     'shifts._id': request.params.id, _id: { $ne: self }, ...(!access.canManage ? { supervisorId: self } : {}),
@@ -116,7 +132,7 @@ router.post('/entries/:id/review', validate({ params, body: review }), asyncHand
 router.get('/payroll.xlsx', validate({ query: monthQuery }), asyncHandler(async (request, response) => {
   const { month } = monthQuery.parse(request.query);
   const self = request.user!._id;
-  if (!timeAccess(request, await TimeAccount.findById(self).select('-shifts').lean()).canManage) {
+  if (!timeAccess(request, await TimeAccount.findById(self).select('enabled timeRole').lean()).canManage) {
     throw new AppError(403, 'FORBIDDEN', 'Management access is required for payroll.');
   }
   const rows = await monthlyAccounts(month, {}, true);
@@ -132,7 +148,7 @@ router.get('/payroll.xlsx', validate({ query: monthQuery }), asyncHandler(async 
 
 router.get('/setup', admin, asyncHandler(async (_request, response) => {
   const [accounts, users, list] = await Promise.all([
-    TimeAccount.find().select('-shifts').lean(),
+    TimeAccount.find().select('enabled timeRole supervisorId rateCents assistantAllowed').lean(),
     User.find().select('name email role status').sort({ name: 1 }).lean(),
     projects(),
   ]);

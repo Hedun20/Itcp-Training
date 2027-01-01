@@ -6,6 +6,7 @@ import { FeedbackBanner } from '../../components/FeedbackBanner';
 import { PageHeader } from '../../components/PageHeader';
 import { TimeAssistant } from '../../components/TimeAssistant';
 import { ProjectSelect, ShiftDialog } from './ShiftDialog';
+import { MonthlyDraft } from './MonthlyDraft';
 import { ShiftList } from './ShiftList';
 import { TimeSetup } from './TimeSetup';
 import { berlinTime, shiftTime } from './format';
@@ -136,6 +137,10 @@ export function TimePage() {
   };
   const team = tab === 'team' && data?.canReview;
   const setup = tab === 'setup' && data?.isAdmin;
+  const personalSchedule = !team && data?.enabled && (
+    <MonthlyDraft month={month} schedule={data.schedule} draft={data.draft} projects={data.projects}
+      busy={busy} onSaved={saved} openShift={data.openShift} />
+  );
   const pending = data?.team.filter((shift) => shift.status === 'pending').length;
   return (
     <div className="page-stack time-page">
@@ -157,10 +162,12 @@ export function TimePage() {
         <TimeSetup onSaved={saved} />
       ) : (
         <>
+          {data.schedule?.active && !data.openShift && personalSchedule}
           {!team && (data.enabled
             ? <TimeClock projects={data.projects} shift={data.openShift} onAction={openDialog} onSaved={saved} busy={busy} setBusy={setBusy} onError={showError} />
             : <FeedbackBanner>{data.isAdmin ? 'Use Setup to enable time tracking for your own account.' : 'Ask an administrator to enable time tracking for your account.'}</FeedbackBanner>)}
-          {!team && data.enabled && data.assistantAllowed && <TimeAssistant />}
+          {(!data.schedule?.active || data.openShift) && personalSchedule}
+          {!team && data.enabled && data.assistantAllowed && <TimeAssistant schedule={data.schedule} />}
           <ShiftList key={tab} filters={filters} setFilters={setFilters} shifts={team ? data.team : data.shifts} team={team} editable={data.enabled}
             onAction={openDialog} busy={busy} onExport={team && data.canManage ? exportPayroll : null} />
           {dialog && <ShiftDialog {...dialog} projects={data.projects} onClose={closeDialog} onSaved={saved} />}

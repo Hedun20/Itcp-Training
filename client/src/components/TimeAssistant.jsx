@@ -5,7 +5,7 @@ import { TrainingButton, TrainingCard, TrainingInput } from '../branding/compone
 import { FeedbackBanner } from './FeedbackBanner';
 import '../branding/theme/time-assistant.css';
 
-export function TimeAssistant() {
+export function TimeAssistant({ schedule }) {
   const [expires, setExpires] = useState();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -33,7 +33,7 @@ export function TimeAssistant() {
       } else {
         const result = await api.post('/time/assistant/pair', { code });
         setExpires(result.expiresAt);
-        setNotice('Browser paired. The assistant can now submit your shifts.');
+        setNotice('Browser paired. You can revoke access at any time.');
       }
     } catch (error) {
       setError(error.message);
@@ -47,8 +47,12 @@ export function TimeAssistant() {
       <details className="time-pair">
         <summary>Assistant access {expires && '· Paired'}</summary>
         <form className="form-stack" onSubmit={change}>
-          <p>One paired browser can see project names and submit your completed shifts for review.
-            It cannot read your timesheet, see rates or approve hours.</p>
+          <p>{schedule
+            ? schedule.active
+              ? 'The paired browser can see project names and your schedule, and edit individual draft days. Only you can confirm your month.'
+              : 'Your schedule is paused. The paired browser can edit draft days only after you resume your schedule.'
+            : 'One paired browser can see project names and submit your completed shifts for review.'}
+            {' '}It cannot read your timesheet, see rates or approve hours.</p>
           {expires ? (
             <p>Paired until {new Date(expires).toLocaleString('en-GB', { timeZone: 'Europe/Berlin' })} Berlin time.</p>
           ) : expires === null && (
