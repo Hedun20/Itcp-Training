@@ -268,7 +268,7 @@ html[data-theme="light"] .auth-story { background: radial-gradient(circle at 20%
 
 /* Application shell */
 .training-shell { min-height: 100vh; }
-.app-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 40; display: flex; flex-direction: column; width: var(--sidebar-width); padding: 22px 16px 18px; border-right: 1px solid var(--border); background: linear-gradient(180deg, rgba(12,13,19,.92), rgba(6,6,9,.86)); box-shadow: 24px 0 90px rgba(0,0,0,.2); backdrop-filter: blur(26px); }
+.app-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 40; display: flex; flex-direction: column; overflow-y: auto; width: var(--sidebar-width); padding: 22px 16px 18px; border-right: 1px solid var(--border); background: linear-gradient(180deg, rgba(12,13,19,.92), rgba(6,6,9,.86)); box-shadow: 24px 0 90px rgba(0,0,0,.2); backdrop-filter: blur(26px); }
 html[data-theme="light"] .app-sidebar { background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(249,243,249,.86)); }
 .sidebar-brand-row { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 8px 22px; }
 .sidebar-nav { display: grid; gap: 5px; margin-top: 10px; }

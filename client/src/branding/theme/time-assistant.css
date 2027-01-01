@@ -1,0 +1,14 @@
+.assistant-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 580px;
+  padding: clamp(20px, 5vw, 48px) 18px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+.assistant-page h1 { margin: 10px 0; font-size: clamp(1.6rem, 5vw, 2rem); }
+.time-code { font-size: 1.45rem; letter-spacing: .07em; color: var(--hot-soft); }
+.time-pair summary { font-weight: 720; cursor: pointer; }
+.time-pair form { max-width: 580px; margin-top: 16px; }
+.time-pair .text-link { display: inline; }

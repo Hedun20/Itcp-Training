@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { BookCopy, Gauge, Image, UsersRound, ClipboardCheck } from 'lucide-react';
+import { BookCopy, Gauge, Image, UsersRound, ClipboardCheck, Clock3 } from 'lucide-react';
 import { TrainingShell } from './TrainingShell';
 
 const navigation = [
@@ -8,6 +8,7 @@ const navigation = [
   { to: '/admin/media', label: 'Media library', icon: Image },
   { to: '/admin/users', label: 'Users', icon: UsersRound },
   { to: '/admin/results', label: 'Results', icon: ClipboardCheck },
+  { to: '/admin/time', label: 'Time tracking', icon: Clock3 },
 ];
 
 export function AdminShell() {

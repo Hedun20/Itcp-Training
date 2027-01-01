@@ -62,12 +62,32 @@ After DNS for `itcpeurope.nl` points to `89.149.201.170`, issue or attach the TL
 
 ## Updates
 
+For an existing, healthy PM2 installation, use the full, reviewed commit ID from
+`main` as `RELEASE`. Run as the owner of the existing Training PM2 process with
+write access to the application, backup and web directories. Check that the
+normal database and uploads backups are available.
+
 ```bash
-cd /opt/itcp-training
-git checkout main
-git pull --ff-only origin main
-./deploy/scripts/deploy-pm2.sh
+cd /opt/itcp-training &&
+git fetch origin main &&
+git merge-base --is-ancestor "${RELEASE:?Set the reviewed commit ID}" origin/main &&
+update=$(git show "$RELEASE:deploy/scripts/update-training.sh") &&
+bash -c "$update" training "$RELEASE"
 ```
+
+The update script checks the current checkout, PM2 target and local HTTPS
+endpoint, builds the candidate separately and saves the previous runtime in
+`/opt/itcp-training-backups`. It restarts only `itcp-training-api` and verifies
+the database connection, time endpoints, HTML and built assets before advancing
+the checkout. The restart can briefly interrupt the API. Old hashed bundles stay
+available to open tabs.
+
+An error during the switch triggers an application rollback. Check for
+`TRAINING DEPLOY OK`, `ROLLBACK OK` or `ROLLBACK NEEDS ATTENTION` in the output.
+The deployment backup covers runtime files and the web root. The script leaves
+Nginx configuration, uploads, environment settings and existing records in
+place. It does not seed the database or restore database snapshots. Configure
+[time tracking](../docs/time-tracking.md) after the first successful upgrade.
 
 ## Verification
 

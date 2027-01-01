@@ -20,6 +20,7 @@ import { instructorRoutes } from './routes/instructorRoutes';
 import { mediaRoutes } from './routes/mediaRoutes';
 import { passwordResetRoutes } from './routes/passwordResetRoutes';
 import { progressRoutes } from './routes/progressRoutes';
+import { timeRoutes } from './routes/timeRoutes';
 import { userRoutes } from './routes/userRoutes';
 
 export function createApp() {
@@ -78,6 +79,7 @@ export function createApp() {
   api.use('/auth', passwordResetRoutes);
   api.use('/auth', authRoutes);
   api.use('/users', userRoutes);
+  api.use('/time', timeRoutes);
   api.use('/courses', courseRoutes);
   api.use('/progress', progressRoutes);
   api.use('/attempts', attemptRoutes);

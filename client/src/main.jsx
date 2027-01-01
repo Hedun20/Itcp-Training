@@ -11,6 +11,7 @@ import './branding/theme/auth-recovery.css';
 import './branding/theme/learner-records.css';
 import './branding/theme/premium-controls.css';
 import './branding/theme/course-import.css';
+import './branding/theme/time.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

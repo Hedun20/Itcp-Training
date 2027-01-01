@@ -23,6 +23,8 @@ import { CoursePlayerPage } from './pages/learner/CoursePlayerPage';
 import { DashboardPage } from './pages/learner/DashboardPage';
 import { ProfilePage } from './pages/learner/ProfilePage';
 import { ProgressPage } from './pages/learner/ProgressPage';
+import { TimeAssistantPage } from './pages/TimeAssistantPage';
+import { TimePage } from './pages/time/TimePage';
 
 export function App() {
   return (
@@ -34,6 +36,7 @@ export function App() {
       <Route path="/reset-password" element={<AnonymousRoute><ResetPasswordPage /></AnonymousRoute>} />
       <Route path="/auth/google/callback" element={<OAuthCallbackPage />} />
       <Route path="/auth/callback" element={<OAuthCallbackPage />} />
+      <Route path="/time-assistant" element={<TimeAssistantPage />} />
       <Route element={<ProtectedRoute />}>
         <Route index element={<HomeRoute />} />
         <Route element={<RoleRoute roles={['learner']} />}>
@@ -47,6 +50,7 @@ export function App() {
             <Route path="progress" element={<ProgressPage />} />
             <Route path="history" element={<AttemptHistoryPage />} />
             <Route path="profile" element={<ProfilePage />} />
+            <Route path="time" element={<TimePage />} />
           </Route>
         </Route>
         <Route element={<RoleRoute roles={['instructor']} />}>
@@ -57,6 +61,7 @@ export function App() {
             <Route path="courses/:courseId/edit" element={<CourseEditorPage />} />
             <Route path="media" element={<AdminMediaPage />} />
             <Route path="progress" element={<InstructorProgressPage />} />
+            <Route path="time" element={<TimePage />} />
           </Route>
         </Route>
         <Route element={<RoleRoute roles={['admin']} />}>
@@ -68,6 +73,7 @@ export function App() {
             <Route path="media" element={<AdminMediaPage />} />
             <Route path="users" element={<AdminUsersPage />} />
             <Route path="results" element={<AdminResultsPage />} />
+            <Route path="time" element={<TimePage />} />
           </Route>
         </Route>
       </Route>

@@ -3,6 +3,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { getEnv } from '../config/env';
 import { PasswordResetToken } from '../models/PasswordResetToken';
 import { RefreshToken } from '../models/RefreshToken';
+import { revokeTimeAssistant } from '../models/TimeAccount';
 import { User } from '../models/User';
 import { sendPasswordResetEmail } from './smtpMailService';
 import { AppError } from '../utils/AppError';
@@ -71,5 +72,6 @@ export async function resetPassword(rawToken: string, newPassword: string, reque
     { userId: user._id, revokedAt: { $exists: false } },
     { $set: { revokedAt: new Date(), revokedByIp: requestIp } },
   );
+  await revokeTimeAssistant(user._id);
   await PasswordResetToken.deleteMany({ userId: user._id, _id: { $ne: claimed._id } });
 }

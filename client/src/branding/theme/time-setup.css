@@ -1,0 +1,35 @@
+.time-setup, .time-setup-panel { display: grid; gap: 20px; min-width: 0; }
+.time-setup-panel { padding: clamp(16px, 2vw, 26px); overflow-wrap: anywhere; }
+.time-setup-panel header, .time-setup-panel h2, .time-setup-projects {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.time-setup-panel header { justify-content: space-between; gap: 16px; }
+.time-setup-panel h2 { margin: 0; font-size: 1.15rem; }
+.time-setup-panel h2 svg { color: var(--hot-soft); }
+.time-setup-panel .search-field { min-width: min(230px, 100%); max-width: 365px; }
+.time-setup-panel p, .time-setup-panel ul { margin: 0; padding: 0; list-style: none; }
+.time-setup-projects { gap: 8px; max-height: 12rem; overflow: auto; }
+.time-setup-projects li { padding: 7px 12px; border-radius: 12px; color: var(--text-soft); background: var(--panel-soft); font-size: .86rem; }
+.time-setup-users li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 100px auto;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.time-setup-users li:last-child { padding-bottom: 0; }
+.time-setup-users small { display: block; margin-top: 4px; color: var(--muted); }
+.time-setup-users .badge + .badge { margin-left: 5px; }
+.time-setup-form { min-width: 0; overflow-wrap: anywhere; }
+.time-setup-form .check-control { color: var(--text-soft); font-size: .88rem; }
+@media (max-width: 980px) {
+  .time-setup-users li { grid-template-columns: minmax(0, 1fr) auto; }
+  .time-setup-users li > div:nth-child(2) { grid-row: 2; }
+  .time-setup-users li > span { justify-self: end; }
+}
