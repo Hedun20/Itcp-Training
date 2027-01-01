@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { authenticate, requireRole } from '../middleware/auth';
 import { validate } from '../middleware/validate';
+import { revokeTimeAssistant } from '../models/TimeAccount';
 import { User, type UserDocument } from '../models/User';
 import { recordAudit } from '../services/auditService';
 import { userDto } from '../services/userService';
@@ -59,6 +60,7 @@ router.patch(
     if (request.body.role) user.role = request.body.role;
     if (request.body.status) user.status = request.body.status;
     await user.save();
+    if (user.status === 'disabled' && previousStatus !== user.status) await revokeTimeAssistant(user._id);
     if (user.role !== previousRole) await recordAudit(request, 'user.role_changed', 'user', user._id, { from: previousRole, to: user.role });
     if (user.status !== previousStatus) await recordAudit(request, 'user.status_changed', 'user', user._id, { from: previousStatus, to: user.status });
     const data = userDto(user);

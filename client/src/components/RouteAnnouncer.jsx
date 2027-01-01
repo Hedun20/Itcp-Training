@@ -13,6 +13,8 @@ function routeLabel(pathname) {
   if (/^\/courses\/[^/]+\/results\//.test(pathname)) return 'Assessment result';
   if (/^\/courses\/[^/]+$/.test(pathname)) return 'Course overview';
   if (pathname === '/progress') return 'My progress';
+  if (pathname === '/time-assistant') return 'Assistant time entry';
+  if (['/time', '/admin/time', '/instructor/time'].includes(pathname)) return 'Time tracking';
   if (pathname === '/history') return 'Attempt history';
   if (pathname === '/profile') return 'Profile';
   if (pathname === '/admin') return 'Admin dashboard';

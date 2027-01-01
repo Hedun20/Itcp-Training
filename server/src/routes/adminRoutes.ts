@@ -6,6 +6,7 @@ import { AssessmentAttempt } from '../models/AssessmentAttempt';
 import { AuditLog } from '../models/AuditLog';
 import { Course } from '../models/Course';
 import { CourseProgress } from '../models/CourseProgress';
+import { revokeTimeAssistant } from '../models/TimeAccount';
 import { User } from '../models/User';
 import { recordAudit } from '../services/auditService';
 import { attemptDto } from '../services/attemptService';
@@ -82,6 +83,7 @@ router.patch(
     if (request.body.role) user.role = request.body.role;
     if (request.body.status) user.status = request.body.status;
     await user.save();
+    if (user.status === 'disabled' && previousStatus !== user.status) await revokeTimeAssistant(user._id);
     if (previousRole !== user.role) {
       await recordAudit(request, 'user.role_changed', 'user', user._id, { from: previousRole, to: user.role });
     }

@@ -4,6 +4,7 @@ ITCP Training is the full-stack learning platform for ITCP Europe. It provides a
 
 ## What is included
 
+- [Time tracking](docs/time-tracking.md) with project selection, team review, optional assistant pairing and monthly Excel payroll.
 - React 18, Vite, React Router, and an accessible light/dark ITCP design system.
 - TypeScript, Express, Mongoose, Zod, JWT authentication, rotating HTTP-only refresh cookies, and bcrypt password hashing.
 - Learner catalog, course player, resume support, assessment results, progress, attempt history, and profile.

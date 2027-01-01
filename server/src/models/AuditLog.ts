@@ -11,13 +11,22 @@ export const AUDIT_ACTIONS = [
   'instructor.registered',
   'user.role_changed',
   'user.status_changed',
+  'time.profile_changed',
+  'time.projects_changed',
+  'time.checked_in',
+  'time.submitted',
+  'time.approved',
+  'time.returned',
+  'time.exported',
+  'time.assistant_paired',
+  'time.assistant_revoked',
 ] as const;
 
 export interface IAuditLog {
   _id: Types.ObjectId;
   actorId: Types.ObjectId;
   action: (typeof AUDIT_ACTIONS)[number];
-  targetType: 'course' | 'media' | 'user';
+  targetType: 'course' | 'media' | 'user' | 'shift';
   targetId: Types.ObjectId;
   metadata?: Record<string, unknown>;
   requestId?: string;
@@ -29,7 +38,7 @@ const auditLogSchema = new Schema<IAuditLog>(
   {
     actorId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     action: { type: String, enum: AUDIT_ACTIONS, required: true, index: true },
-    targetType: { type: String, enum: ['course', 'media', 'user'], required: true },
+    targetType: { type: String, enum: ['course', 'media', 'user', 'shift'], required: true },
     targetId: { type: Schema.Types.ObjectId, required: true, index: true },
     metadata: { type: Schema.Types.Mixed },
     requestId: String,

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { BookOpen, Gauge, GraduationCap, History, UserRound } from 'lucide-react';
+import { BookOpen, Gauge, GraduationCap, History, UserRound, Clock3 } from 'lucide-react';
 import { TrainingShell } from './TrainingShell';
 
 const navigation = [
@@ -8,6 +8,7 @@ const navigation = [
   { to: '/progress', label: 'My progress', icon: GraduationCap },
   { to: '/history', label: 'Attempt history', icon: History },
   { to: '/profile', label: 'Profile', icon: UserRound },
+  { to: '/time', label: 'Time tracking', icon: Clock3 },
 ];
 
 export function LearnerShell() {
